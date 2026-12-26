@@ -1,4 +1,4 @@
-# Roadmap
+# CometScout Jobs roadmap
 
 > CometScout was called jobpilot until October 2026 (task 16 renamed it; the old names still work for a release or two).
 

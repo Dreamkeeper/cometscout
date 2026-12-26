@@ -21,6 +21,7 @@
         "node cli.mjs install-module coach|transcribe, node cli.mjs sources --only <name>, node cli.mjs lint and node cli.mjs update --refresh-home: the installers, a single source, the lint check and the home's docs, always from the installed release."
       ],
       "changed": [
+        "The job search project is now called CometScout Jobs. Commands, data locations and the update channel stay the same.",
         "The decoder sees a company's history in two blocks: the applications and outcomes you recorded, and other roles CometScout read there (date and role only, no verdict). Decodes from the same run or the same day are left out, so jobs decoded together no longer sway each other.",
         "candidate_name is null by default: your name comes from profile/profile.md. doctor says when settings.json still has the example person's name, or data/ holds decodes made with the example profile.",
         "node cli.mjs reset --yes keeps data/state/schema.json, update.json and runs.jsonl, which describe the install.",
@@ -55,6 +56,7 @@
         "node cli.mjs install-module coach|transcribe, node cli.mjs sources --only <имя>, node cli.mjs lint и node cli.mjs update --refresh-home: установщики, один источник, проверка lint и документы в домашней папке, всегда из установленной версии."
       ],
       "changed": [
+        "Проект поиска работы теперь называется CometScout Jobs. Команды, расположение данных и канал обновлений остались прежними.",
         "История с компанией приходит в разбор двумя блоками: отклики и итоги, которые записали вы, и другие вакансии компании, которые прочитал CometScout (только дата и должность, без вердикта). Разборы того же запуска и того же дня в неё не попадают, поэтому вакансии, разобранные вместе, больше не влияют друг на друга.",
         "candidate_name по умолчанию null: имя берётся из profile/profile.md. doctor подскажет, если в settings.json осталось имя человека из примера или в data/ лежат разборы, сделанные по примеру профиля.",
         "node cli.mjs reset --yes оставляет data/state/schema.json, update.json и runs.jsonl: они описывают установку.",

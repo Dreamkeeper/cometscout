@@ -73,10 +73,12 @@ test('the system unzip opens a zip written here', async t => {
 });
 
 test('PowerShell Expand-Archive opens a zip written here', async t => {
-  const ps = process.platform === 'win32' ? 'powershell' : 'pwsh';
+  // Some Windows PowerShell builds call a missing ExtractToDirectory overload.
+  // Prefer PowerShell 7 where present. Still test the same ZIP and every extracted file.
+  const ps = process.platform === 'win32' && !has('pwsh') ? 'powershell' : 'pwsh';
   if (!has(ps, ['-NoProfile', '-Command', '$PSVersionTable.PSVersion.Major'])) { t.skip(`no ${ps} on this system`); return; }
   const f = await build(at('ps.zip'), {}); const out = at('ps-expand');
-  const r = spawnSync(ps, ['-NoProfile', '-Command', `Expand-Archive -LiteralPath '${f}' -DestinationPath '${out}' -Force`], { encoding: 'utf8' });
+  const r = spawnSync(ps, ['-NoProfile', '-Command', `Expand-Archive -LiteralPath '${f}' -DestinationPath '${out}' -Force -ErrorAction Stop`], { encoding: 'utf8' });
   assert.equal(r.status, 0, r.stdout + r.stderr);
   checkTree(out);
 });

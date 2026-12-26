@@ -23,6 +23,7 @@ Needs Node 22 or newer. This version changes behaviour: read Changed before upda
 
 ### Changed
 
+- The job search project is now called CometScout Jobs. Commands, data locations and the update channel stay the same.
 - The decoder sees a company's history in two blocks: the applications and outcomes you recorded, and other roles CometScout read there (date and role only, no verdict). Decodes from the same run or the same day are left out, so jobs decoded together no longer sway each other.
 - candidate_name is null by default: your name comes from profile/profile.md. doctor says when settings.json still has the example person's name, or data/ holds decodes made with the example profile.
 - node cli.mjs reset --yes keeps data/state/schema.json, update.json and runs.jsonl, which describe the install.
