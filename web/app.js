@@ -66,7 +66,7 @@ function App() {
   const refresh = useCallback(async () => {
     try {
       const [l, d] = await Promise.all([api.labels(), api.today()]);
-      setLabels(l); setToday(d); setError(null); document.title = `CometScout: ${makeT(l.labels)('ws.title')}`;
+      setLabels(l); setToday(d); setError(null); document.title = `CometScout Jobs: ${makeT(l.labels)('ws.title')}`;
       return d;
     } catch (e) { setError(e.message); return null; }
   }, []);
@@ -183,7 +183,7 @@ function App() {
   return html`
     <div class=${`app layout-${layout}${layout === 'narrow' ? (detail ? ' show-detail' : ' show-list') : ''}`}>
       <header class="top">
-        <span class="brand">CometScout</span>
+        <span class="brand">CometScout Jobs</span>
         <span class="title">${t('ws.title')}${today?.date ? ` · ${formatDate(today.date, locale)}` : ''}</span>
         ${transcribe?.enabled && html`<button type="button" class="btn btn-small" onClick=${() => setDialog('transcribe')}>${t('ws.transcribe')}</button>`}
         <button type="button" class="btn btn-small" onClick=${() => setDialog('settings')}>${t('ws.settings')}</button>

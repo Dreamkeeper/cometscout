@@ -70,7 +70,7 @@ test('the notice: three lines, buttons, the commands when the bot is not running
   reset();
   const st = await U.checkForUpdate({ fetch: fakeFetch([rel('v0.3.0')]), now: NOW, current: '0.1.0' });
   const m = U.noticeMessage(st, { bot: true });
-  assert.equal(m.text, 'CometScout v0.3.0 is out; you have v0.1.0.\nHighlight of v0.3.0. Second line.\nThis version changes behaviour: read the notes before you update.');
+  assert.equal(m.text, 'CometScout Jobs v0.3.0 is out; you have v0.1.0.\nHighlight of v0.3.0. Second line.\nThis version changes behaviour: read the notes before you update.');
   assert.deepEqual(m.reply_markup.inline_keyboard[0].map(b => b.callback_data), ['upd:now:0.3.0', 'upd:tonight:0.3.0', 'upd:skip:0.3.0']);
   assert.match(U.noticeMessage(st, { bot: false }).text, /\n\nWithout the bot: node cli\.mjs update --to v0\.3\.0 \(now\)/);
 
@@ -156,7 +156,7 @@ test('botRunning: bot.json touched in the last 3 minutes', () => {
 
 const CHAT = '777';
 const fakeTransport = () => { const calls = []; return { calls, call: async (method, params) => { calls.push({ method, params }); return true; } }; };
-const press = (data, chat = CHAT, text = 'CometScout v0.3.0 is out; you have v0.1.0.') => ({ callback_query: { id: 'q', data, message: { message_id: 5, text, chat: { id: Number(chat) } } } });
+const press = (data, chat = CHAT, text = 'CometScout Jobs v0.3.0 is out; you have v0.1.0.') => ({ callback_query: { id: 'q', data, message: { message_id: 5, text, chat: { id: Number(chat) } } } });
 test('the bot: /update shows the versions and buttons; a button answers, edits once, and never for another chat', async () => {
   reset({ latest: { version: '0.3.0', highlights: ['Highlight.'] }, checked_at: '2026-11-02T18:30:00Z', channel: 'stable' });
   const transport = fakeTransport(), launched = [];

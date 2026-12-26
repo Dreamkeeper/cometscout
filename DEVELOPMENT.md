@@ -1,4 +1,4 @@
-# Developing CometScout
+# Developing CometScout Jobs
 
 > CometScout was called jobpilot until October 2026. Old names that installs still supply are read through `lib/legacy-names.mjs` only (see the rule below).
 
@@ -12,7 +12,7 @@ This file is for people (and coding agents) working on CometScout itself. `AGENT
 - **Secrets stay in `.env`.** Never log them; model calls run with `modelEnv()` and their output is checked against `SECRET_VALUES()` (`lib/config.mjs`, `lib/llm.mjs`).
 - **Fail loudly on config errors, never silently drop data.** Use `readConfig()` for user-edited JSON and `num()` for every number setting. A source that cannot read something it would normally mark as seen must not mark it seen.
 - **Plain, short prose** in user-facing text (digest, doctor, docs). No em dashes.
-- **New names only.** Write and print CometScout (`cometscout` as an identifier). A fallback for a name from before the rename goes in `lib/legacy-names.mjs`; `test/names.test.mjs` fails on the old name anywhere else (the few places that cannot import it are listed in that test).
+- **New names only.** Use CometScout Jobs as the display name. Keep `cometscout` for identifiers, the repository and commands. Keep the `X-CometScout` header unchanged. A fallback for a name from before the rename goes in `lib/legacy-names.mjs`; `test/names.test.mjs` fails on the old name anywhere else (the few places that cannot import it are listed in that test).
 
 ## Layout
 

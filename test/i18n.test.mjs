@@ -87,7 +87,8 @@ test('off day, held-back, prep mode and bot texts in ru keep no English label', 
     lines: ['prep', 'practice', 'warmup'].flatMap(step => prepLines({ ...prep, step, days: step === 'prep' ? 2 : step === 'practice' ? 1 : 0 }, ru, { locale: 'ru', coach: true })).join('\n'),
     bot: ['bot.help', 'bot.schedule', 'bot.prep_off', 'bot.prep_on', 'bot.time_usage', 'bot.interview_usage', 'bot.unknown', 'bot.busy', 'settings.saved', 'settings.timer_done', 'settings.timer_run'].map(k => ru(k, { n: 2, days: 'пн', time: '18:00', tz: 'UTC', prep: 'выключена' })).join('\n'),
   };
-  for (const [name, text] of Object.entries(texts)) for (const part of englishParts) assert.ok(!text.includes(part), `${name} still has "${part}":\n${text}`);
+  assert.match(texts.bot, /CometScout Jobs занят/);
+  for (const [name, text] of Object.entries(texts)) for (const part of englishParts) assert.ok(!text.replaceAll('CometScout Jobs', '').includes(part), `${name} still has "${part}":\n${text}`);
   assert.match(texts.off, /^Выходной \(сб, 3 окт\.\): эта сводка не отправлена/);
   assert.match(texts.held, /^Не отправлено в дни сб, 3 окт\.; вс, 4 окт\.: разобрано 6, стоит откликнуться 1\./);
   assert.match(texts.prepWait, /^📅 Собеседование завтра: Северон, раунд 2, вт, 6 окт\., 10:00\nПодготовка: отрепетируйте ответы/);

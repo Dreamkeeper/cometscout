@@ -188,7 +188,7 @@ test('an update: backup, side-by-side install, migration once, switch, the new c
   assert.equal(st.whats_new_pending, v(1, 0)); assert.equal(st.whats_new_from, v(0, 0));
   const w = U.whatsNew({ current: v(1, 0), list: JSON.parse(fs.readFileSync(path.join(L.releaseDir(H, v(1, 0)), 'release.json'), 'utf8')) });
   assert.equal(w.show, true); assert.deepEqual(w.releases.map(x => x.version), [v(1, 0)]);
-  assert.match(sent.at(-1), new RegExp(String.raw`^CometScout is updated to v${reV(v(1, 0))} \(from v${reV(v(0, 0))}\)\.\nSynthetic release ${reV(v(1, 0))}\.\nWhat is new: `));
+  assert.match(sent.at(-1), new RegExp(String.raw`^CometScout Jobs is updated to v${reV(v(1, 0))} \(from v${reV(v(0, 0))}\)\.\nSynthetic release ${reV(v(1, 0))}\.\nWhat is new: `));
   assert.equal(cli(['serve', '--check']).status, 0, 'the new release serves the workspace');
 });
 

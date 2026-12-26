@@ -1,8 +1,8 @@
-# How to install CometScout on a Debian virtual machine
+# How to install CometScout Jobs on a Debian virtual machine
 
-> CometScout was called jobpilot until October 2026. An install in `~/jobpilot` keeps working; `deploy/install.sh` finds it, leaves it in place and says how to move it.
+> CometScout Jobs was called jobpilot until October 2026. An install in `~/jobpilot` keeps working; `deploy/install.sh` finds it, leaves it in place and says how to move it.
 
-Every evening CometScout collects job postings, judges each one against your profile, picks the best two and prepares a CV and draft answers for each application form. Every model step runs through your Claude or ChatGPT subscription; no separate API key is needed.
+Every evening CometScout Jobs collects job postings, judges each one against your profile, picks the best two and prepares a CV and draft answers for each application form. Every model step runs through your Claude or ChatGPT subscription; no separate API key is needed.
 
 ## What you need
 
@@ -57,7 +57,7 @@ codex login
 
 If the machine has no browser, follow the prompts of `codex login` for signing in without one.
 
-## 3. Install CometScout
+## 3. Install CometScout Jobs
 
 ```bash
 cd ~
@@ -78,7 +78,7 @@ The check prints a list: `ok` means ready, `TODO` means something is left to do.
 
 ## 4. Try it on the example
 
-Until you have your own profile, CometScout runs on a fictional example person (Alex Rivera):
+Until you have your own profile, CometScout Jobs runs on a fictional example person (Alex Rivera):
 
 ```bash
 node cli.mjs sources
@@ -161,13 +161,13 @@ cd ~/cometscout && node tools/gmail-auth.mjs
 node cli.mjs sources --only linkedin_alerts --dry-run --max-fetch 3
 ```
 
-The same Gmail access lets CometScout notice answers to your applications (received, rejection, interview, test task, offer): turn on `sources.outcomes`. See [Outcomes from Gmail](README.md#outcomes-from-gmail).
+The same Gmail access lets CometScout Jobs notice answers to your applications (received, rejection, interview, test task, offer): turn on `sources.outcomes`. See [Outcomes from Gmail](README.md#outcomes-from-gmail).
 
 The RealtimeJobs source is turned on the same way: the token `RTJ_API_TOKEN=...` in `.env` and `"rtj": { "enabled": true }` in the settings.
 
 Hirify (remote and relocation jobs) is read through your session on the site: copy the value of the `Cookie` header from your browser into a line `HIRIFY_COOKIE="..."` in `.env` (yourself, not in the chat), add your saved filters to the `"hirify"` block in `settings.json` and check with `node cli.mjs sources --only hirify --dry-run`. Details, including what to do when the session expires: the [Hirify](README.md#hirify) section of the README.
 
-If you already run [career-ops](https://github.com/career-ops-hq/career-ops), CometScout can pick up what it finds: put the path of your career-ops folder into `sources.career_ops.path` and turn the source on. CometScout only reads `data/pipeline.md` and `data/scan-history.tsv` and never writes into the career-ops folder. Details: the [career-ops](README.md#career-ops) section of the README.
+If you already run [career-ops](https://github.com/career-ops-hq/career-ops), CometScout Jobs can pick up what it finds: put the path of your career-ops folder into `sources.career_ops.path` and turn the source on. CometScout Jobs only reads `data/pipeline.md` and `data/scan-history.tsv` and never writes into the career-ops folder. Details: the [career-ops](README.md#career-ops) section of the README.
 
 ## 8. Every day
 
@@ -181,7 +181,7 @@ If you already run [career-ops](https://github.com/career-ops-hq/career-ops), Co
 
 ## 9. Optional: transcribe your interview recordings
 
-CometScout can turn a recording of an interview into text on this machine, so the interview coach can analyze it. The audio stays on the server; the model (about 1.6 GB for the default `large-v3-turbo`) is downloaded once by the first job.
+CometScout Jobs can turn a recording of an interview into text on this machine, so the interview coach can analyze it. The audio stays on the server; the model (about 1.6 GB for the default `large-v3-turbo`) is downloaded once by the first job.
 
 ```bash
 node cli.mjs install-module transcribe                  # needs Python 3.11 to 3.14 and python3-venv: sudo apt-get install -y python3 python3-venv

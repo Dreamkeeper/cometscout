@@ -1,4 +1,4 @@
-# Security policy
+# CometScout Jobs security policy
 
 ## Reporting a vulnerability
 

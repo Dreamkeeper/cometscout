@@ -402,7 +402,7 @@ test('while the run lock is held, writes answer 409 "busy" and applications.json
   try {
     for (const r of [await post('/api/status', { file: F.pool, status: 'applied' }), await post('/api/later', { file: F.pool, days: 1 })]) {
       assert.equal(r.status, 409);
-      assert.equal(r.json.error, 'CometScout is busy, try again in a minute');
+      assert.equal(r.json.error, 'CometScout Jobs is busy, try again in a minute');
     }
     assert.equal(fs.readFileSync(APPS, 'utf8'), before);
     assert.equal((await request('GET', '/api/today')).status, 200);
